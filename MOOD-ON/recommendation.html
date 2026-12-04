@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>음악 추천 - MOOD:ON</title>
+  <meta name="description" content="기분을 고르면 어울리는 음악을 추천해 드려요. 오늘의 기분을 음악으로 연결하다.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#100D1C">
+  <!-- 공유 미리보기: 사이트를 인터넷에 올린 뒤, og:image 와 og:url 의 주소를 실제 주소로 바꿔 주세요 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MOOD:ON">
+  <meta property="og:title" content="음악 추천 - MOOD:ON">
+  <meta property="og:description" content="기분을 고르면 어울리는 음악을 추천해 드려요. 오늘의 기분을 음악으로 연결하다.">
+  <meta property="og:image" content="images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="recommendation">
+  <div id="site-header"></div>
+
+  <main class="container">
+    <p class="eyebrow">STEP 2</p>
+    <h1 class="page-title">오늘의 추천 음악</h1>
+
+    <!-- 기분 배너 (js/recommendation.js 가 채움) -->
+    <div id="mood-banner"></div>
+
+    <!-- 장르 선택 영역 ('그냥 그래요'일 때는 숨겨져요) -->
+    <section id="genre-section" hidden>
+      <div class="section-label">장르 선택 <small>여러 개 선택할 수 있어요. 다시 누르면 해제돼요.</small></div>
+      <div class="chips" id="genre-chips"></div>
+      <div class="btn-row">
+        <button type="button" class="btn ghost small" id="reset-genre-btn">기본 장르로 되돌리기</button>
+      </div>
+    </section>
+
+    <!-- '그냥 그래요' 전용: 미리 준비된 플레이리스트 -->
+    <section id="preset-section" hidden>
+      <div class="preset-head">
+        <p class="eyebrow">TODAY'S PLAYLIST</p>
+        <h2 id="preset-title"></h2>
+        <p id="preset-desc"></p>
+      </div>
+    </section>
+
+    <div class="result-bar">
+      <p id="result-text"></p>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn ghost small" id="save-preset-btn" hidden>이 플레이리스트 저장</button>
+        <button type="button" class="btn primary" id="shuffle-btn">🔀 다른 음악 추천</button>
+      </div>
+    </div>
+    <div id="notice" class="notice" hidden></div>
+
+    <div class="song-list" id="song-list"></div>
+  </main>
+
+  <footer class="site-footer">MOOD:ON · 음악은 YouTube에서 재생돼요</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/recommendation.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOOD:ON</title>
+  <meta name="description" content="기분을 고르면 어울리는 음악을 추천해 드려요. 오늘의 기분을 음악으로 연결하다.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#100D1C">
+  <!-- 공유 미리보기: 사이트를 인터넷에 올린 뒤, og:image 와 og:url 의 주소를 실제 주소로 바꿔 주세요 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MOOD:ON">
+  <meta property="og:title" content="MOOD:ON">
+  <meta property="og:description" content="기분을 고르면 어울리는 음악을 추천해 드려요. 오늘의 기분을 음악으로 연결하다.">
+  <meta property="og:image" content="images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* 인트로 전용 스타일 (기존 style.css는 건드리지 않아요) */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh; background: #100D1C; color: #F1EDFB;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px; overflow: hidden;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      cursor: pointer;
+    }
+    /* 로고: 서서히 나타나며 살짝 위로 올라와요 */
+    .logo { animation: appear 1.2s ease 0.2s both; }
+    .logo img { width: min(380px, 78vw); height: auto; }
+    .logo-text { font-size: clamp(2.6rem, 10vw, 4.5rem); font-weight: 800; letter-spacing: 0.05em; }
+    .logo-text b { color: #A78BFA; }
+    /* 문구: 로고보다 조금 늦게 나타나요 */
+    .slogan { margin-top: 22px; font-size: clamp(1rem, 3.5vw, 1.35rem); color: #C4B5FD; animation: appear 1.2s ease 1.1s both; }
+    /* 화면 전체가 사라지는 효과 (이동 직전) */
+    body.leave { opacity: 0; transition: opacity 0.5s ease; }
+    @keyframes appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .logo, .slogan { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="logo" id="logo">
+    <!-- images/logo.png 가 있으면 그림이 보이고, 없으면 글자 로고가 보여요 -->
+    <img src="images/logo.png" alt="MOOD:ON" onerror="this.remove(); document.getElementById('logo-text').hidden = false;">
+    <div class="logo-text" id="logo-text" hidden>MOOD<b>:</b>ON</div>
+  </div>
+  <p class="slogan">오늘의 기분을 음악으로 연결하다.</p>
+
+  <script>
+    // ===== 설정 =====
+    var INTRO_SECONDS = 3;           // 인트로를 보여 줄 시간(초). 바꾸고 싶으면 숫자만 수정
+    var INTRO_KEY = "moodon_intro_seen";   // 첫 방문 여부를 저장하는 이름
+
+    // 1) '봤다'고 저장 → 다음부터는 인트로가 나오지 않아요
+    try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) {}
+
+    // 2) 일정 시간이 지나면 메인 화면으로 이동 (화면을 클릭하면 바로 이동)
+    var moved = false;
+    function goHome() {
+      if (moved) return;
+      moved = true;
+      document.body.classList.add("leave");
+      setTimeout(function () { location.replace("index.html"); }, 500);
+    }
+    setTimeout(goHome, INTRO_SECONDS * 1000 - 500);
+    document.body.addEventListener("click", goHome);
+  </script>
+</body>
+</html>

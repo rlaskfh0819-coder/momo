@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기분 선택 - MOOD:ON</title>
+  <meta name="description" content="기분을 고르면 어울리는 음악을 추천해 드려요. 오늘의 기분을 음악으로 연결하다.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#100D1C">
+  <!-- 공유 미리보기: 사이트를 인터넷에 올린 뒤, og:image 와 og:url 의 주소를 실제 주소로 바꿔 주세요 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MOOD:ON">
+  <meta property="og:title" content="기분 선택 - MOOD:ON">
+  <meta property="og:description" content="기분을 고르면 어울리는 음악을 추천해 드려요. 오늘의 기분을 음악으로 연결하다.">
+  <meta property="og:image" content="images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="mood">
+  <div id="site-header"></div>
+
+  <main class="container">
+    <p class="eyebrow">STEP 1</p>
+    <h1 class="page-title">오늘 기분은 어때요?</h1>
+    <p class="page-sub">지금의 기분을 하나 골라 주세요. 어울리는 음악을 추천해 드릴게요.</p>
+
+    <!-- 기분 카드 6개는 js/mood.js 가 만들어 줘요 -->
+    <div class="mood-grid" id="mood-grid"></div>
+
+    <p class="skip-row">기분을 고르고 싶지 않다면 <a href="search.html">건너뛰고 음악 둘러보기</a></p>
+  </main>
+
+  <footer class="site-footer">MOOD:ON · 음악은 YouTube에서 재생돼요</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/mood.js"></script>
+</body>
+</html>

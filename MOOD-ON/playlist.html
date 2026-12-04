@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>플레이리스트 - MOOD:ON</title>
+  <meta name="description" content="기분을 고르면 어울리는 음악을 추천해 드려요. 오늘의 기분을 음악으로 연결하다.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#100D1C">
+  <!-- 공유 미리보기: 사이트를 인터넷에 올린 뒤, og:image 와 og:url 의 주소를 실제 주소로 바꿔 주세요 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MOOD:ON">
+  <meta property="og:title" content="플레이리스트 - MOOD:ON">
+  <meta property="og:description" content="기분을 고르면 어울리는 음악을 추천해 드려요. 오늘의 기분을 음악으로 연결하다.">
+  <meta property="og:image" content="images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="playlist">
+  <div id="site-header"></div>
+
+  <main class="container">
+    <h1 class="page-title">플레이리스트</h1>
+    <p class="page-sub">나만의 플레이리스트를 만들고, 좋아요한 곡을 모아 보세요.</p>
+
+    <!-- 탭: 내 플레이리스트 / 좋아요 목록 -->
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" id="tab-playlists" role="tab" data-tab="playlists">🎧 내 플레이리스트</button>
+      <button type="button" class="tab" id="tab-likes" role="tab" data-tab="likes">♥ 좋아요 목록</button>
+    </div>
+
+    <!-- 내 플레이리스트 탭 -->
+    <section id="panel-playlists">
+      <div class="pl-layout">
+        <aside>
+          <form class="create-box" id="create-form">
+            <label class="field-label" for="create-name">새 플레이리스트</label>
+            <div class="inline-form">
+              <input id="create-name" class="text-input" type="text" maxlength="30" placeholder="이름을 입력하세요" autocomplete="off">
+              <button type="submit" class="btn primary">만들기</button>
+            </div>
+            <p class="form-error" id="create-error" hidden></p>
+          </form>
+          <div class="pl-side" id="pl-side" style="margin-top:14px"></div>
+        </aside>
+        <section id="pl-detail"></section>
+      </div>
+    </section>
+
+    <!-- 좋아요 목록 탭 -->
+    <section id="panel-likes" hidden>
+      <div class="result-bar" style="margin-top:0">
+        <p id="likes-count"></p>
+      </div>
+      <div class="song-list" id="likes-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">MOOD:ON · 음악은 YouTube에서 재생돼요</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/playlist.js"></script>
+</body>
+</html>
